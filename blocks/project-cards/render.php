@@ -25,7 +25,7 @@ $query = hanshvee_get_projects();
 					$query->the_post();
 					$post_id = get_the_ID();
 					$title   = get_the_title();
-					$excerpt = (string) get_post_field( 'post_excerpt', $post_id );
+					$excerpt = (string) get_post_field( 'post_excerpt', $post_id, 'raw' );
 					$summary = (string) get_post_meta( $post_id, 'hanshvee_summary', true );
 					$metrics = (string) get_post_meta( $post_id, 'hanshvee_metrics', true );
 					$tech    = (string) get_post_meta( $post_id, 'hanshvee_tech_stack', true );

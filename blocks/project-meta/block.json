@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hanshvee/project-meta",
+	"title": "Project Meta",
+	"category": "theme",
+	"description": "Shows the current project's stack, links, and metrics.",
+	"textdomain": "hanshvee-portfolio",
+	"supports": {
+		"html": false,
+		"inserter": false
+	},
+	"render": "file:./render.php"
+}
