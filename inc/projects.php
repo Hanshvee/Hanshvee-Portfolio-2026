@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/seed-projects.php';
 
 /**
@@ -454,7 +455,8 @@ function hanshvee_tech_list_html( $tech, $title ) {
 	) . '">';
 
 	foreach ( $items as $item ) {
-		$html .= '<li>' . esc_html( $item ) . '</li>';
+		$icon = hanshvee_icon( hanshvee_tech_icon_name( $item ) );
+		$html .= '<li>' . $icon . esc_html( $item ) . '</li>';
 	}
 
 	$html .= '</ul>';
@@ -523,8 +525,240 @@ function hanshvee_project_image_html( $post_id ) {
 		'large',
 		false,
 		array(
-			'class' => 'project-card__image',
-			'alt'   => $alt,
+			'class'    => 'project-card__image',
+			'alt'      => $alt,
+			'loading'  => 'lazy',
+			'decoding' => 'async',
 		)
 	);
+}
+
+/**
+ * Icon that fits a tech-stack label, or an empty string.
+ *
+ * @param string $label Tech label.
+ * @return string
+ */
+function hanshvee_tech_icon_name( $label ) {
+	$map = array(
+		'react'                 => 'atom',
+		'javascript'            => 'code',
+		'java'                  => 'code',
+		'python'                => 'code',
+		'css'                   => 'code',
+		'lua'                   => 'code',
+		'docker'                => 'box',
+		'redis'                 => 'database',
+		'qdrant'                => 'database',
+		'pytest'                => 'check',
+		'k6'                    => 'gauge',
+		'fastapi'               => 'server',
+		'rest apis'             => 'server',
+		'spring boot'           => 'server',
+		'spring webflux'        => 'server',
+		'spring cloud gateway'  => 'server',
+		'vite'                  => 'bolt',
+		'github actions'        => 'git',
+	);
+
+	$key = strtolower( trim( (string) $label ) );
+
+	return isset( $map[ $key ] ) ? $map[ $key ] : '';
+}
+
+/**
+ * Banner icon for a project that has no featured image.
+ *
+ * @param int $post_id Project ID.
+ * @return string
+ */
+function hanshvee_project_icon_name( $post_id ) {
+	$slug = (string) get_post_field( 'post_name', $post_id, 'raw' );
+
+	if ( 'ecowatt-ai' === $slug ) {
+		return 'leaf';
+	}
+
+	if ( 'llm-semantic-cache-engine' === $slug ) {
+		return 'database';
+	}
+
+	if ( 'api-rate-limiter' === $slug ) {
+		return 'gauge';
+	}
+
+	return 'code';
+}
+
+/**
+ * Short label above the project title.
+ *
+ * @param int $post_id Project ID.
+ * @return string
+ */
+function hanshvee_project_kicker( $post_id ) {
+	$excerpt = trim( (string) get_post_field( 'post_excerpt', $post_id, 'raw' ) );
+	if ( '' !== $excerpt ) {
+		return $excerpt;
+	}
+
+	$slug = (string) get_post_field( 'post_name', $post_id, 'raw' );
+	if ( 'llm-semantic-cache-engine' === $slug ) {
+		return 'LLM inference';
+	}
+
+	if ( 'api-rate-limiter' === $slug ) {
+		return 'Distributed backend';
+	}
+
+	return '';
+}
+
+/**
+ * Split a metrics string into the parts already written in that string.
+ *
+ * @param string $metrics Metrics field.
+ * @return string[]
+ */
+function hanshvee_metric_items( $metrics ) {
+	$metrics = trim( (string) $metrics );
+	if ( '' === $metrics ) {
+		return array();
+	}
+
+	$colon = strpos( $metrics, ':' );
+	$body  = ( false === $colon ) ? $metrics : trim( substr( $metrics, $colon + 1 ) );
+	$parts = preg_split( '/\s*;\s*/', $body );
+
+	if ( ! is_array( $parts ) || count( $parts ) < 2 ) {
+		$parts = preg_split( '/\s*,\s*/', $body );
+	}
+
+	if ( ! is_array( $parts ) ) {
+		return array();
+	}
+
+	$items = array();
+	foreach ( $parts as $part ) {
+		$part = trim( $part );
+		if ( '' !== $part ) {
+			$items[] = $part;
+		}
+	}
+
+	return $items;
+}
+
+/**
+ * Icon key for one reported metric phrase.
+ *
+ * @param string $text Metric phrase.
+ * @return string
+ */
+function hanshvee_metric_icon_name( $text ) {
+	$text = strtolower( $text );
+
+	if ( false !== strpos( $text, 'test' ) ) {
+		return 'check';
+	}
+
+	if ( false !== strpos( $text, 'coverage' ) || false !== strpos( $text, 'similarity' ) || false !== strpos( $text, '%' ) ) {
+		return 'percent';
+	}
+
+	if ( false !== strpos( $text, 'day' ) || false !== strpos( $text, 'forecast' ) ) {
+		return 'calendar';
+	}
+
+	if ( false !== strpos( $text, 'data' ) ) {
+		return 'leaf';
+	}
+
+	return 'gauge';
+}
+
+/**
+ * Metrics row. Empty when the project has no metrics text.
+ *
+ * @param string $metrics Metrics field.
+ * @return string
+ */
+function hanshvee_metrics_row_html( $metrics ) {
+	$items = hanshvee_metric_items( $metrics );
+	if ( ! $items ) {
+		return '';
+	}
+
+	$html = '<ul class="metric-row">';
+	foreach ( $items as $item ) {
+		$html .= '<li>' . hanshvee_icon( hanshvee_metric_icon_name( $item ) ) . '<span>' . esc_html( $item ) . '</span></li>';
+	}
+	$html .= '</ul>';
+
+	return $html;
+}
+
+/**
+ * 16:9 media area: featured image, or a theme-colored banner.
+ *
+ * @param int $post_id Project ID.
+ * @return string
+ */
+function hanshvee_project_media_html( $post_id ) {
+	$image = hanshvee_project_image_html( $post_id );
+	if ( '' !== $image ) {
+		return '<div class="project-card__media">' . $image . '</div>';
+	}
+
+	return '<div class="project-card__media project-banner" aria-hidden="true">' . hanshvee_icon( hanshvee_project_icon_name( $post_id ) ) . '</div>';
+}
+
+/**
+ * Icon actions for a project card.
+ *
+ * @param int $post_id Project ID.
+ * @return string
+ */
+function hanshvee_project_actions_html( $post_id ) {
+	$title  = get_the_title( $post_id );
+	$github = trim( (string) get_post_meta( $post_id, 'hanshvee_github_url', true ) );
+	$demo   = trim( (string) get_post_meta( $post_id, 'hanshvee_demo_url', true ) );
+	$html   = '<div class="project-card__actions">';
+
+	if ( '' !== $github ) {
+		$html .= '<a class="icon-button" href="' . esc_url( $github ) . '" target="_blank" rel="noopener noreferrer">';
+		$html .= hanshvee_icon( 'github' );
+		$html .= '<span class="screen-reader-text">' . esc_html(
+			sprintf(
+				/* translators: %s: project title. */
+				__( 'GitHub source for %s', 'hanshvee-portfolio' ),
+				$title
+			)
+		) . '</span></a>';
+	}
+
+	if ( '' !== $demo ) {
+		$html .= '<a class="icon-button" href="' . esc_url( $demo ) . '" target="_blank" rel="noopener noreferrer">';
+		$html .= hanshvee_icon( 'external' );
+		$html .= '<span class="screen-reader-text">' . esc_html(
+			sprintf(
+				/* translators: %s: project title. */
+				__( 'Live demo of %s', 'hanshvee-portfolio' ),
+				$title
+			)
+		) . '</span></a>';
+	}
+
+	$html .= '<a class="icon-button icon-button--details" href="' . esc_url( get_permalink( $post_id ) ) . '">';
+	$html .= hanshvee_icon( 'arrow' );
+	$html .= '<span class="screen-reader-text">' . esc_html(
+		sprintf(
+			/* translators: %s: project title. */
+			__( 'Details for %s', 'hanshvee-portfolio' ),
+			$title
+		)
+	) . '</span></a>';
+	$html .= '</div>';
+
+	return $html;
 }

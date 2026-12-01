@@ -13,7 +13,18 @@ if ( ! is_singular( 'project' ) ) {
 	return;
 }
 
+$part = 'all';
+if ( isset( $attributes['part'] ) && in_array( $attributes['part'], array( 'media', 'details' ), true ) ) {
+	$part = $attributes['part'];
+}
+
 $post_id = get_the_ID();
+
+if ( 'media' === $part ) {
+	echo hanshvee_project_media_html( $post_id );
+	return;
+}
+
 $title   = get_the_title( $post_id );
 $excerpt = (string) get_post_field( 'post_excerpt', $post_id, 'raw' );
 $summary = (string) get_post_meta( $post_id, 'hanshvee_summary', true );
@@ -23,7 +34,9 @@ $body    = (string) get_post_field( 'post_content', $post_id );
 $links   = hanshvee_project_links_html( $post_id );
 ?>
 <div class="project-meta">
-	<?php echo hanshvee_project_image_html( $post_id ); ?>
+	<?php if ( 'all' === $part ) : ?>
+		<?php echo hanshvee_project_media_html( $post_id ); ?>
+	<?php endif; ?>
 	<?php if ( '' !== trim( $excerpt ) ) : ?>
 		<p class="meta"><?php echo esc_html( $excerpt ); ?></p>
 	<?php endif; ?>

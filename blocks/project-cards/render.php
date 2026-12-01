@@ -25,26 +25,30 @@ $query = hanshvee_get_projects();
 					$query->the_post();
 					$post_id = get_the_ID();
 					$title   = get_the_title();
-					$excerpt = (string) get_post_field( 'post_excerpt', $post_id, 'raw' );
 					$summary = (string) get_post_meta( $post_id, 'hanshvee_summary', true );
 					$metrics = (string) get_post_meta( $post_id, 'hanshvee_metrics', true );
 					$tech    = (string) get_post_meta( $post_id, 'hanshvee_tech_stack', true );
+					$kicker  = hanshvee_project_kicker( $post_id );
 					?>
 					<article class="card project-card reveal">
-						<?php echo hanshvee_project_image_html( $post_id ); ?>
-						<h3>
-							<a href="<?php echo esc_url( get_permalink( $post_id ) ); ?>"><?php echo esc_html( $title ); ?></a>
-						</h3>
-						<?php if ( '' !== trim( $excerpt ) ) : ?>
-							<p class="meta"><?php echo esc_html( $excerpt ); ?></p>
-						<?php endif; ?>
-						<?php echo hanshvee_format_plain_text( $summary ); ?>
-						<?php echo hanshvee_format_plain_text( $metrics ); ?>
-						<?php echo hanshvee_tech_list_html( $tech, $title ); ?>
-						<?php $links = hanshvee_project_links_html( $post_id ); ?>
-						<?php if ( '' !== $links ) : ?>
-							<p class="project-card__links"><?php echo $links; ?></p>
-						<?php endif; ?>
+						<?php echo hanshvee_project_media_html( $post_id ); ?>
+						<div class="project-card__body">
+							<?php if ( '' !== $kicker ) : ?>
+								<p class="project-card__kicker">
+									<?php echo hanshvee_icon( hanshvee_project_icon_name( $post_id ) ); ?>
+									<span><?php echo esc_html( $kicker ); ?></span>
+								</p>
+							<?php endif; ?>
+							<h3>
+								<a href="<?php echo esc_url( get_permalink( $post_id ) ); ?>"><?php echo esc_html( $title ); ?></a>
+							</h3>
+							<?php if ( '' !== trim( $summary ) ) : ?>
+								<p class="project-card__summary"><?php echo esc_html( $summary ); ?></p>
+							<?php endif; ?>
+							<?php echo hanshvee_tech_list_html( $tech, $title ); ?>
+							<?php echo hanshvee_metrics_row_html( $metrics ); ?>
+							<?php echo hanshvee_project_actions_html( $post_id ); ?>
+						</div>
 					</article>
 					<?php
 				endwhile;
