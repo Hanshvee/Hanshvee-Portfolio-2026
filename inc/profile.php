@@ -84,12 +84,6 @@ function hanshvee_profile_links() {
 			'url'      => 'https://leetcode.com/u/hanshvee0606/',
 			'external' => true,
 		),
-		array(
-			'label'    => __( 'Existing portfolio', 'hanshvee-portfolio' ),
-			'text'     => __( 'Existing portfolio', 'hanshvee-portfolio' ),
-			'url'      => 'https://vee-portfolio.vercel.app/',
-			'external' => true,
-		),
 	);
 }
 
