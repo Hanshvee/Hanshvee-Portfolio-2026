@@ -14,7 +14,7 @@ $query = hanshvee_get_projects();
 <section class="section reveal" id="projects" aria-labelledby="projects-heading">
 	<div class="wrap">
 		<div class="section__header">
-			<h2 id="projects-heading"><?php esc_html_e( 'Featured projects', 'hanshvee-portfolio' ); ?></h2>
+			<h2 id="projects-heading"><?php echo hanshvee_icon( 'layers' ); ?><?php esc_html_e( 'Featured projects', 'hanshvee-portfolio' ); ?></h2>
 		</div>
 		<?php if ( ! $query->have_posts() ) : ?>
 			<p><?php esc_html_e( 'Projects will show here after you open the WordPress dashboard once, so the theme can add them.', 'hanshvee-portfolio' ); ?></p>

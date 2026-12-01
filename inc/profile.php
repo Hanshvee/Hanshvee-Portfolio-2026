@@ -65,24 +65,28 @@ function hanshvee_profile_links() {
 			'text'     => 'hanshveecloud@gmail.com',
 			'url'      => 'mailto:hanshveecloud@gmail.com',
 			'external' => false,
+			'icon'     => 'mail',
 		),
 		array(
 			'label'    => __( 'LinkedIn', 'hanshvee-portfolio' ),
 			'text'     => __( 'LinkedIn', 'hanshvee-portfolio' ),
 			'url'      => 'https://www.linkedin.com/in/hanshvee-patil-b5765a28a',
 			'external' => true,
+			'icon'     => 'linkedin',
 		),
 		array(
 			'label'    => __( 'GitHub', 'hanshvee-portfolio' ),
 			'text'     => __( 'GitHub', 'hanshvee-portfolio' ),
 			'url'      => 'https://github.com/Hanshvee',
 			'external' => true,
+			'icon'     => 'github',
 		),
 		array(
 			'label'    => __( 'LeetCode', 'hanshvee-portfolio' ),
 			'text'     => __( 'LeetCode', 'hanshvee-portfolio' ),
 			'url'      => 'https://leetcode.com/u/hanshvee0606/',
 			'external' => true,
+			'icon'     => 'leetcode',
 		),
 	);
 }
@@ -93,16 +97,19 @@ function hanshvee_profile_links() {
  * @param string $url      Destination URL.
  * @param string $text     Visible link text.
  * @param bool   $external Whether the link leaves the site.
+ * @param string $icon     Optional decorative icon key.
  * @return string
  */
-function hanshvee_link_html( $url, $text, $external = false ) {
-	$attrs = '';
-	$extra = '';
+function hanshvee_link_html( $url, $text, $external = false, $icon = '' ) {
+	$attrs     = '';
+	$extra     = '';
+	$icon_html = is_string( $icon ) ? hanshvee_icon( $icon ) : '';
+	$class     = ( '' !== $icon_html ) ? ' class="icon-link"' : '';
 
 	if ( $external ) {
 		$attrs = ' target="_blank" rel="noopener noreferrer"';
 		$extra = '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'hanshvee-portfolio' ) . '</span>';
 	}
 
-	return '<a href="' . esc_url( $url ) . '"' . $attrs . '>' . esc_html( $text ) . $extra . '</a>';
+	return '<a' . $class . ' href="' . esc_url( $url ) . '"' . $attrs . '>' . $icon_html . esc_html( $text ) . $extra . '</a>';
 }

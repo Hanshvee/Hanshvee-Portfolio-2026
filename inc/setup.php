@@ -118,6 +118,20 @@ function hanshvee_prepare_html_block( $content, $block ) {
 		$content = str_replace( '{{theme_uri}}', esc_url( get_template_directory_uri() ), $content );
 	}
 
+	if ( false !== strpos( $content, '{{icon:' ) ) {
+		$with_icons = preg_replace_callback(
+			'/\{\{icon:([a-z0-9-]+)\}\}/',
+			static function ( $matches ) {
+				return hanshvee_icon( $matches[1] );
+			},
+			$content
+		);
+
+		if ( is_string( $with_icons ) ) {
+			$content = $with_icons;
+		}
+	}
+
 	if ( false === strpos( $content, 'data-optional="profile"' ) ) {
 		return $content;
 	}

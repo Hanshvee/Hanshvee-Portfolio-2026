@@ -19,7 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 					echo hanshvee_link_html(
 						$link['url'],
 						$link['text'],
-						! empty( $link['external'] )
+						! empty( $link['external'] ),
+						isset( $link['icon'] ) ? $link['icon'] : ''
 					);
 					?>
 				</li>

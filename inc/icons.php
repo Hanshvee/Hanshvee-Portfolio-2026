@@ -21,6 +21,7 @@ function hanshvee_icon( $name ) {
 		'bolt'      => '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>',
 		'database'  => '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
 		'gauge'     => '<path d="M5 16a7 7 0 1 1 14 0"/><path d="M12 16l4-4"/><path d="M8 19h8"/>',
+		'shield'    => '<path d="M12 3 5 6v6c0 4 3 6.5 7 8 4-1.5 7-4 7-8V6l-7-3z"/>',
 		'code'      => '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/>',
 		'box'       => '<path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M12 21V11"/><path d="m4 7 8 4 8-4"/>',
 		'check'     => '<path d="m5 12 5 5L20 7"/>',
