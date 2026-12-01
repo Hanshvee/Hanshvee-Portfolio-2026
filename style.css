@@ -329,13 +329,58 @@ footer.wp-block-template-part {
 	color: var(--wp--preset--color--accent);
 }
 
-.hero__photo {
-	width: min(100%, 240px);
-	aspect-ratio: 1;
+.portrait,
+.portrait-fallback {
+	display: block;
 	object-fit: cover;
-	border: 1px solid var(--wp--preset--color--border);
-	border-radius: 1.5rem;
-	justify-self: start;
+	object-position: center 40%;
+	border-radius: 50%;
+	box-shadow:
+		0 0 0 4px var(--wp--preset--color--surface),
+		0 0 0 8px color-mix(in srgb, var(--wp--preset--color--accent) 45%, transparent);
+}
+
+.hero__photo,
+.hero__portrait .portrait-fallback {
+	width: min(100%, 240px);
+	height: auto;
+	aspect-ratio: 1;
+}
+
+.portrait-fallback {
+	display: grid;
+	place-items: center;
+	background: linear-gradient(160deg, var(--wp--custom--light--contrast), var(--wp--custom--light--accent));
+	color: var(--wp--custom--light--accent-contrast);
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 2.5rem;
+	font-weight: 650;
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+
+.about__intro {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 1.25rem;
+	margin-bottom: var(--wp--preset--spacing--50);
+}
+
+.about__intro .prose {
+	flex: 1;
+	min-width: min(100%, 16rem);
+	margin-bottom: 0;
+}
+
+.about__photo {
+	width: 96px;
+	height: 96px;
+	flex: none;
+}
+
+.about__intro .portrait-fallback {
+	font-size: 1.5rem;
 }
 
 .section {
@@ -630,11 +675,11 @@ footer.wp-block-template-part {
 }
 
 @media (min-width: 860px) {
-	.hero__grid:has(.hero__photo) {
+	.hero__grid:has(.hero__portrait) {
 		grid-template-columns: minmax(0, 1fr) 240px;
 	}
 
-	.hero__photo {
+	.hero__portrait {
 		justify-self: end;
 	}
 }

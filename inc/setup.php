@@ -101,8 +101,9 @@ add_action( 'init', 'hanshvee_register_blocks' );
 /**
  * Fill asset placeholders inside trusted theme HTML blocks.
  *
- * {{theme_uri}} becomes the theme directory URL. A profile image is shown
- * only when the owner has added one under assets/.
+ * {{theme_uri}} becomes the theme directory URL. assets/profile.jpg is used
+ * when that file exists. Otherwise the image tag is removed and the HP
+ * fallback stays in the markup.
  *
  * @param string $content Rendered block HTML.
  * @param array  $block   Block data.
@@ -121,17 +122,32 @@ function hanshvee_prepare_html_block( $content, $block ) {
 		return $content;
 	}
 
-	$photo = hanshvee_find_asset(
-		array(
-			'profile.webp',
-			'profile.jpg',
-			'profile.jpeg',
-			'profile.png',
-		)
-	);
+	$photo = hanshvee_find_asset( array( 'profile.jpg' ) );
 
 	if ( $photo ) {
-		return str_replace( 'data-optional="profile"', 'src="' . esc_url( $photo ) . '"', $content );
+		$with_src = preg_replace_callback(
+			'/<img\b[^>]*data-optional="profile"[^>]*>/',
+			static function ( $matches ) use ( $photo ) {
+				$tag      = $matches[0];
+				$priority = false !== strpos( $tag, 'data-priority="high"' );
+				$tag      = str_replace( 'data-optional="profile"', 'src="' . esc_url( $photo ) . '"', $tag );
+
+				if ( $priority ) {
+					return str_replace( 'data-priority="high"', 'fetchpriority="high" loading="eager"', $tag );
+				}
+
+				return preg_replace( '/<img\b/', '<img loading="lazy" decoding="async"', $tag, 1 );
+			},
+			$content
+		);
+
+		if ( is_string( $with_src ) ) {
+			$content = $with_src;
+		}
+
+		$without_fallback = preg_replace( '/<span\b[^>]*data-optional-fallback="profile"[^>]*>HP<\/span>/', '', $content );
+
+		return is_string( $without_fallback ) ? $without_fallback : $content;
 	}
 
 	$stripped = preg_replace( '/<img\b[^>]*data-optional="profile"[^>]*>/', '', $content );

@@ -77,14 +77,7 @@ function hanshvee_print_social_meta() {
 	$description = hanshvee_meta_description();
 	$title       = hanshvee_social_title();
 	$url         = is_singular() ? get_permalink() : home_url( '/' );
-	$image       = hanshvee_find_asset(
-		array(
-			'og-image.png',
-			'og-image.jpg',
-			'og-image.jpeg',
-			'og-image.webp',
-		)
-	);
+	$image       = hanshvee_find_asset( array( 'og-image.png' ) );
 
 	echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
 	echo '<meta property="og:locale" content="' . esc_attr( str_replace( '-', '_', get_locale() ) ) . '">' . "\n";
