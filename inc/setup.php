@@ -40,14 +40,46 @@ add_action( 'after_setup_theme', 'hanshvee_setup' );
  * Block themes do not load style.css on their own.
  */
 function hanshvee_enqueue_assets() {
+	$version = wp_get_theme()->get( 'Version' );
+
 	wp_enqueue_style(
 		'hanshvee-portfolio',
 		get_stylesheet_uri(),
 		array(),
-		wp_get_theme()->get( 'Version' )
+		$version
+	);
+
+	wp_enqueue_script(
+		'hanshvee-theme',
+		get_template_directory_uri() . '/assets/js/theme.js',
+		array(),
+		$version,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
 	);
 }
 add_action( 'wp_enqueue_scripts', 'hanshvee_enqueue_assets' );
+
+/**
+ * Apply a saved theme choice before the page paints.
+ */
+function hanshvee_theme_boot() {
+	?>
+	<script>
+	(function () {
+		try {
+			var stored = localStorage.getItem('hanshvee-theme');
+			if (stored === 'light' || stored === 'dark') {
+				document.documentElement.setAttribute('data-theme', stored);
+			}
+		} catch (e) {}
+	}());
+	</script>
+	<?php
+}
+add_action( 'wp_head', 'hanshvee_theme_boot', 0 );
 
 /**
  * Register dynamic blocks that ship with the theme.
@@ -56,6 +88,8 @@ function hanshvee_register_blocks() {
 	$blocks = array(
 		'site-header',
 		'site-footer',
+		'project-cards',
+		'project-meta',
 	);
 
 	foreach ( $blocks as $block ) {

@@ -7,7 +7,7 @@ Description: Personal technical portfolio block theme for Hanshvee Aditya Patil.
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Version: 0.2.0
+Version: 0.4.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: hanshvee-portfolio
@@ -456,6 +456,28 @@ footer.wp-block-template-part {
 	margin-top: var(--wp--preset--spacing--40);
 }
 
+.project-card h3 a {
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+}
+
+.project-card h3 a:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+.project-card__image {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	margin-bottom: 1rem;
+	border-radius: 0.85rem;
+}
+
+.project-meta {
+	margin-bottom: var(--wp--preset--spacing--50);
+}
+
 @media (min-width: 860px) {
 	.hero__grid:has(.hero__photo) {
 		grid-template-columns: minmax(0, 1fr) 240px;
@@ -494,5 +516,173 @@ footer.wp-block-template-part {
 
 	.hero h1 {
 		max-width: none;
+	}
+}
+
+.menu-toggle,
+.theme-toggle {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	padding: 0.4rem 0.75rem;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 999px;
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--contrast);
+	font: inherit;
+	font-size: 0.875rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.theme-toggle__icon--sun {
+	display: none;
+}
+
+.js .theme-toggle {
+	display: inline-flex;
+}
+
+.site-header__inner {
+	position: relative;
+}
+
+@media (max-width: 860px) {
+	.js .menu-toggle {
+		display: inline-flex;
+	}
+
+	.js .site-nav {
+		display: none;
+		position: absolute;
+		z-index: 2;
+		top: calc(100% + 0.35rem);
+		left: 0;
+		right: 0;
+		padding: 0.85rem 1rem;
+		background: var(--wp--preset--color--surface);
+		border: 1px solid var(--wp--preset--color--border);
+		border-radius: 1rem;
+		box-shadow: var(--hanshvee-shadow, 0 12px 40px rgba(20, 36, 61, 0.08));
+	}
+
+	.js .site-nav.is-open {
+		display: block;
+	}
+
+	.js .site-nav__list {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.35rem;
+	}
+
+	.js .site-nav a {
+		display: inline-flex;
+		padding-block: 0.35rem;
+	}
+}
+
+:root {
+	color-scheme: light;
+	--hanshvee-shadow: 0 12px 40px rgba(20, 36, 61, 0.08);
+}
+
+:root[data-theme="light"] {
+	color-scheme: light;
+	--wp--preset--color--base: var(--wp--custom--light--base);
+	--wp--preset--color--surface: var(--wp--custom--light--surface);
+	--wp--preset--color--contrast: var(--wp--custom--light--contrast);
+	--wp--preset--color--muted: var(--wp--custom--light--muted);
+	--wp--preset--color--accent: var(--wp--custom--light--accent);
+	--wp--preset--color--accent-contrast: var(--wp--custom--light--accent-contrast);
+	--wp--preset--color--border: var(--wp--custom--light--border);
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--hanshvee-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+	--wp--preset--color--base: var(--wp--custom--dark--base);
+	--wp--preset--color--surface: var(--wp--custom--dark--surface);
+	--wp--preset--color--contrast: var(--wp--custom--dark--contrast);
+	--wp--preset--color--muted: var(--wp--custom--dark--muted);
+	--wp--preset--color--accent: var(--wp--custom--dark--accent);
+	--wp--preset--color--accent-contrast: var(--wp--custom--dark--accent-contrast);
+	--wp--preset--color--border: var(--wp--custom--dark--border);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		color-scheme: dark;
+		--hanshvee-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+		--wp--preset--color--base: var(--wp--custom--dark--base);
+		--wp--preset--color--surface: var(--wp--custom--dark--surface);
+		--wp--preset--color--contrast: var(--wp--custom--dark--contrast);
+		--wp--preset--color--muted: var(--wp--custom--dark--muted);
+		--wp--preset--color--accent: var(--wp--custom--dark--accent);
+		--wp--preset--color--accent-contrast: var(--wp--custom--dark--accent-contrast);
+		--wp--preset--color--border: var(--wp--custom--dark--border);
+	}
+
+	:root:not([data-theme="light"]) .theme-toggle__icon--moon {
+		display: none;
+	}
+
+	:root:not([data-theme="light"]) .theme-toggle__icon--sun {
+		display: block;
+	}
+}
+
+:root[data-theme="dark"] .theme-toggle__icon--moon {
+	display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__icon--sun {
+	display: block;
+}
+
+:root[data-theme="light"] .theme-toggle__icon--moon {
+	display: block;
+}
+
+:root[data-theme="light"] .theme-toggle__icon--sun {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.js .reveal {
+		opacity: 0;
+		transform: translateY(12px);
+		transition: opacity 0.55s ease, transform 0.55s ease;
+	}
+
+	.js .reveal.is-visible {
+		opacity: 1;
+		transform: none;
+	}
+
+	.js .card.reveal.is-visible:hover {
+		transform: translateY(-3px);
+	}
+
+	.card {
+		transition: transform 0.2s ease, border-color 0.2s ease;
+	}
+
+	.card:hover {
+		transform: translateY(-3px);
+		border-color: var(--wp--preset--color--accent);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.js .reveal,
+	.card {
+		opacity: 1;
+		transform: none;
+		animation: none;
+		transition: none;
 	}
 }
