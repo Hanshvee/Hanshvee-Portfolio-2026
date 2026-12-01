@@ -1,0 +1,7 @@
+# Private content reference. Includes a phone number. Never commit this folder.
+source/
+
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
