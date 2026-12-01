@@ -22,6 +22,27 @@ function hanshvee_resume_filename() {
 }
 
 /**
+ * First matching file in the theme assets directory.
+ *
+ * @param string[] $filenames Candidate file names, not paths.
+ * @return string Public URL, or an empty string when none of the files exist.
+ */
+function hanshvee_find_asset( $filenames ) {
+	foreach ( $filenames as $filename ) {
+		if ( ! is_string( $filename ) || ! preg_match( '/^[A-Za-z0-9._-]+$/', $filename ) ) {
+			continue;
+		}
+
+		$path = get_template_directory() . '/assets/' . $filename;
+		if ( is_file( $path ) ) {
+			return get_template_directory_uri() . '/assets/' . $filename;
+		}
+	}
+
+	return '';
+}
+
+/**
  * Public URL for the resume PDF.
  *
  * The file is not shipped with the theme. Drop it in /assets using the filename above.

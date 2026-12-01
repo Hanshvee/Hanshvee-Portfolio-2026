@@ -63,3 +63,45 @@ function hanshvee_register_blocks() {
 	}
 }
 add_action( 'init', 'hanshvee_register_blocks' );
+
+/**
+ * Fill asset placeholders inside trusted theme HTML blocks.
+ *
+ * {{theme_uri}} becomes the theme directory URL. A profile image is shown
+ * only when the owner has added one under assets/.
+ *
+ * @param string $content Rendered block HTML.
+ * @param array  $block   Block data.
+ * @return string
+ */
+function hanshvee_prepare_html_block( $content, $block ) {
+	if ( ! is_string( $content ) || empty( $block['blockName'] ) || 'core/html' !== $block['blockName'] ) {
+		return $content;
+	}
+
+	if ( false !== strpos( $content, '{{theme_uri}}' ) ) {
+		$content = str_replace( '{{theme_uri}}', esc_url( get_template_directory_uri() ), $content );
+	}
+
+	if ( false === strpos( $content, 'data-optional="profile"' ) ) {
+		return $content;
+	}
+
+	$photo = hanshvee_find_asset(
+		array(
+			'profile.webp',
+			'profile.jpg',
+			'profile.jpeg',
+			'profile.png',
+		)
+	);
+
+	if ( $photo ) {
+		return str_replace( 'data-optional="profile"', 'src="' . esc_url( $photo ) . '"', $content );
+	}
+
+	$stripped = preg_replace( '/<img\b[^>]*data-optional="profile"[^>]*>/', '', $content );
+
+	return is_string( $stripped ) ? $stripped : $content;
+}
+add_filter( 'render_block', 'hanshvee_prepare_html_block', 10, 2 );

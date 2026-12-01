@@ -1,18 +1,317 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","anchor":"content","className":"site-main","layout":{"type":"constrained"}} -->
-<main id="content" class="wp-block-group site-main">
-	<!-- wp:heading {"level":1} -->
-	<h1 class="wp-block-heading">Hanshvee Aditya Patil</h1>
-	<!-- /wp:heading -->
+<!-- wp:group {"tagName":"main","anchor":"content","className":"site-main site-main--home","layout":{"type":"default"}} -->
+<main id="content" class="wp-block-group site-main site-main--home">
+	<!-- wp:html -->
+	<div class="home">
+		<section class="hero" id="top" aria-labelledby="hero-heading">
+			<div class="wrap hero__grid">
+				<div>
+					<p class="eyebrow">Software Developer | Full-Stack Engineer | Graduate Computer Science Student</p>
+					<h1 id="hero-heading">Hanshvee Aditya Patil</h1>
+					<p class="hero__location">Long Beach, California, USA</p>
+					<div class="hero__actions">
+						<a class="button" href="{{theme_uri}}/assets/hanshvee-patil-resume.pdf">Download resume (PDF)</a>
+						<a class="button button--ghost" href="mailto:hanshveecloud@gmail.com">Email hanshveecloud@gmail.com</a>
+					</div>
+					<ul class="link-row">
+						<li><a href="https://www.linkedin.com/in/hanshvee-patil-b5765a28a" target="_blank" rel="noopener noreferrer">LinkedIn<span class="screen-reader-text"> (opens in a new tab)</span></a></li>
+						<li><a href="https://github.com/Hanshvee" target="_blank" rel="noopener noreferrer">GitHub<span class="screen-reader-text"> (opens in a new tab)</span></a></li>
+						<li><a href="https://leetcode.com/u/hanshvee0606/" target="_blank" rel="noopener noreferrer">LeetCode<span class="screen-reader-text"> (opens in a new tab)</span></a></li>
+						<li><a href="https://vee-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Existing portfolio<span class="screen-reader-text"> (opens in a new tab)</span></a></li>
+					</ul>
+				</div>
+				<img class="hero__photo" data-optional="profile" width="320" height="320" alt="Portrait of Hanshvee Aditya Patil">
+			</div>
+		</section>
 
-	<!-- wp:paragraph -->
-	<p>Software Developer | Full-Stack Engineer | Graduate Computer Science Student</p>
-	<!-- /wp:paragraph -->
+		<section class="section section--tint" id="about" aria-labelledby="about-heading">
+			<div class="wrap">
+				<div class="section__header">
+					<h2 id="about-heading">About</h2>
+				</div>
+				<div class="prose">
+					<p>I am a software developer pursuing a Master of Science in Computer Science at California State University, Long Beach. My interests include full-stack web development, cloud computing, backend engineering, distributed systems, artificial intelligence and sustainable technology. At Eclat Engineering, I contributed to <a href="https://play.google.com/store/apps/details?id=com.eclat.myloft" target="_blank" rel="noopener noreferrer">MyLOFT<span class="screen-reader-text"> on Google Play (opens in a new tab)</span></a>, a digital library platform with 500K+ Android downloads. I currently serve as an Instructional Student Assistant at CSULB. Beyond coding, I enjoy boxing, rock climbing, hiking and traveling.</p>
+				</div>
+				<div class="bento bento--stats">
+					<article class="card stat">
+						<p class="stat__value">500K+</p>
+						<p class="stat__label">MyLOFT Android downloads (platform metric)</p>
+					</article>
+					<article class="card stat">
+						<p class="stat__value">400+</p>
+						<p class="stat__label">Coding challenges solved</p>
+					</article>
+					<article class="card stat">
+						<p class="stat__value">AIR 06</p>
+						<p class="stat__label">NCAT 2024</p>
+					</article>
+					<article class="card stat">
+						<p class="stat__value">50+</p>
+						<p class="stat__label">Students supported as ISA</p>
+					</article>
+				</div>
+			</div>
+		</section>
 
-	<!-- wp:paragraph -->
-	<p>Long Beach, California, USA</p>
-	<!-- /wp:paragraph -->
+		<section class="section" id="projects" aria-labelledby="projects-heading">
+			<div class="wrap">
+				<div class="section__header">
+					<h2 id="projects-heading">Featured projects</h2>
+				</div>
+				<div class="project-grid">
+					<article class="card project-card">
+						<h3>VeePortfolio — Personal Portfolio Website</h3>
+						<p class="meta">Frontend development</p>
+						<p>Interactive personal portfolio showcasing professional achievements, skills, interests and contact information. Features customized CSS, JavaScript interactivity, intuitive navigation and modular frontend assets.</p>
+						<ul class="tag-list" aria-label="Tech stack for VeePortfolio">
+							<li>HTML</li>
+							<li>CSS</li>
+							<li>JavaScript</li>
+							<li>Git</li>
+							<li>Vercel</li>
+						</ul>
+						<p class="project-card__links">
+							<a href="https://github.com/Hanshvee/VeePortfolio" target="_blank" rel="noopener noreferrer">GitHub source for VeePortfolio<span class="screen-reader-text"> (opens in a new tab)</span></a>
+							<a href="https://vee-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo of VeePortfolio<span class="screen-reader-text"> (opens in a new tab)</span></a>
+						</p>
+					</article>
+
+					<article class="card project-card">
+						<h3>EcoWatt AI — AI-Powered Energy Scheduling Platform</h3>
+						<p class="meta">MarinaHacks 2026 • Social Good • Solo project</p>
+						<p>Full-stack application helping households identify cleaner periods for flexible appliance use. React frontend with reusable components, interactive visualizations and simplified navigation; FastAPI backend integrates GB Carbon Intensity API data, XGBoost forecasting and optimization.</p>
+						<p>Development highlights: 180 days of training data, half-hour forecasts, national and London regional data, 17 API tests passed during development.</p>
+						<ul class="tag-list" aria-label="Tech stack for EcoWatt AI">
+							<li>React</li>
+							<li>JavaScript</li>
+							<li>CSS</li>
+							<li>Vite</li>
+							<li>Python</li>
+							<li>FastAPI</li>
+							<li>REST APIs</li>
+							<li>XGBoost</li>
+							<li>Google OR-Tools</li>
+							<li>Pytest</li>
+							<li>Render</li>
+						</ul>
+						<p class="project-card__links">
+							<a href="https://github.com/Hanshvee/EcoWatt-AI" target="_blank" rel="noopener noreferrer">GitHub source for EcoWatt AI<span class="screen-reader-text"> (opens in a new tab)</span></a>
+							<a href="https://ecowatt-ai-pnki.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo of EcoWatt AI<span class="screen-reader-text"> (opens in a new tab)</span></a>
+							<a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener noreferrer">Data provider: GB Carbon Intensity API<span class="screen-reader-text"> (opens in a new tab)</span></a>
+						</p>
+					</article>
+
+					<article class="card project-card">
+						<h3>LLM Semantic Cache Engine</h3>
+						<p>Asynchronous LLM inference backend with a two-level Redis–Qdrant cache to reduce redundant requests. Uses exact matching and vector similarity search with 384-dimensional Sentence Transformer embeddings and configurable similarity threshold.</p>
+						<p>Reported local benchmarks: 8.05 ms exact-cache latency; 620.22 ms semantic-cache latency; 97.12% example similarity against an 85% threshold; 1,291 automated tests executed; 75.53% code coverage.</p>
+						<ul class="tag-list" aria-label="Tech stack for LLM Semantic Cache Engine">
+							<li>Python</li>
+							<li>FastAPI</li>
+							<li>Groq</li>
+							<li>GPT-OSS-20B</li>
+							<li>Sentence Transformers</li>
+							<li>Redis</li>
+							<li>Qdrant</li>
+							<li>Docker</li>
+							<li>Pydantic</li>
+							<li>Swagger UI</li>
+							<li>Pytest</li>
+						</ul>
+						<p class="project-card__links">
+							<a href="https://github.com/Hanshvee/llm-semantic-cache-engine" target="_blank" rel="noopener noreferrer">GitHub source for LLM Semantic Cache Engine<span class="screen-reader-text"> (opens in a new tab)</span></a>
+						</p>
+					</article>
+
+					<article class="card project-card">
+						<h3>Distributed API Rate Limiter</h3>
+						<p>Distributed backend managing request quotas and traffic bursts using Token Bucket and atomic Redis/Lua operations. Three asynchronous microservices, circuit breaker and retry mechanisms, performance tests and automated CI/CD.</p>
+						<p>Reported benchmarks: 79.40 requests/sec; 10.27 ms average latency; 17.75 ms P95 latency.</p>
+						<ul class="tag-list" aria-label="Tech stack for Distributed API Rate Limiter">
+							<li>Java</li>
+							<li>Spring Boot</li>
+							<li>Spring WebFlux</li>
+							<li>Spring Cloud Gateway</li>
+							<li>Redis</li>
+							<li>Lua</li>
+							<li>Resilience4j</li>
+							<li>Maven</li>
+							<li>Docker</li>
+							<li>k6</li>
+							<li>GitHub Actions</li>
+						</ul>
+						<p class="project-card__links">
+							<a href="https://github.com/Hanshvee/api-rate-limiter" target="_blank" rel="noopener noreferrer">GitHub source for Distributed API Rate Limiter<span class="screen-reader-text"> (opens in a new tab)</span></a>
+						</p>
+					</article>
+
+					<article class="card project-card">
+						<h3>KabaddiStrive — Kabaddi League Database</h3>
+						<p>Relational database system managing teams, players, matches, courts, roles and performance statistics using SQL joins, aggregate queries, functions, cursors and triggers.</p>
+						<ul class="tag-list" aria-label="Tech stack for KabaddiStrive">
+							<li>PostgreSQL</li>
+							<li>SQL</li>
+							<li>PL/pgSQL</li>
+						</ul>
+						<p class="project-card__links">
+							<a href="https://github.com/Hanshvee/KabaddiStrive" target="_blank" rel="noopener noreferrer">GitHub source for KabaddiStrive<span class="screen-reader-text"> (opens in a new tab)</span></a>
+						</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="section section--tint" id="experience" aria-labelledby="experience-heading">
+			<div class="wrap">
+				<div class="section__header">
+					<h2 id="experience-heading">Experience</h2>
+				</div>
+				<div class="stack">
+					<article class="card">
+						<h3>Instructional Student Assistant (ISA) — California State University, Long Beach</h3>
+						<p class="meta">October 7, 2026 – Present | Computer Engineering and Computer Science | Long Beach, CA</p>
+						<ul class="plain-list">
+							<li>Evaluate assignments, laboratory exercises and assessments for 50+ students.</li>
+							<li>Support CECS 378 (Security Principles) and CECS 302 (Computer Forensics).</li>
+							<li>Collaborate with faculty on grading documentation, assessment accuracy and technical feedback.</li>
+						</ul>
+						<p>Supervisor: Professor Louis Uuh. Appointment scheduled through December 24, 2026.</p>
+					</article>
+					<article class="card">
+						<h3>Software Development Engineer and Intern — Eclat Engineering Pvt. Ltd.</h3>
+						<p class="meta">January 2025 – January 2026 | Gujarat, India</p>
+						<ul class="plain-list">
+							<li>Developed cross-platform application features for MyLOFT using React Native, JavaScript and Node.js.</li>
+							<li>Enhanced Server-Driven UI (SDUI) architecture through reusable components and backend-driven configurations.</li>
+							<li>Integrated GraphQL APIs with Node.js services and React Native components.</li>
+							<li>Supported AWS Lambda, EC2 and S3 services, Jenkins CI/CD and Docker environments.</li>
+							<li>Used Git, Bitbucket and Jira for reviews, version control, sprint management and release coordination.</li>
+						</ul>
+						<p><a href="https://play.google.com/store/apps/details?id=com.eclat.myloft" target="_blank" rel="noopener noreferrer">MyLOFT — Google Play<span class="screen-reader-text"> (opens in a new tab)</span></a></p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="skills" aria-labelledby="skills-heading">
+			<div class="wrap">
+				<div class="section__header">
+					<h2 id="skills-heading">Technical skills</h2>
+				</div>
+				<div class="bento bento--skills">
+					<article class="card card--span-2">
+						<h3>Languages &amp; web</h3>
+						<p>Java, Python, JavaScript, TypeScript, SQL, C++, HTML, CSS</p>
+					</article>
+					<article class="card">
+						<h3>Frontend</h3>
+						<p>React, React Native, Vite, SDUI, reusable components, UI/UX design</p>
+					</article>
+					<article class="card">
+						<h3>Databases</h3>
+						<p>PostgreSQL, MySQL, MongoDB, Oracle, Redis, Qdrant</p>
+					</article>
+					<article class="card card--span-2">
+						<h3>Backend</h3>
+						<p>Node.js, Spring Boot, Spring MVC, Spring WebFlux, Spring Cloud Gateway, FastAPI, Hibernate, REST APIs, GraphQL, SOAP</p>
+					</article>
+					<article class="card card--span-2">
+						<h3>AI &amp; ML</h3>
+						<p>GenAI, Agentic AI, LLMs, PyTorch, TensorFlow, XGBoost, Sentence Transformers, Groq, GPT-OSS-20B, Google OR-Tools</p>
+					</article>
+					<article class="card card--span-2">
+						<h3>Cloud &amp; DevOps</h3>
+						<p>AWS (Lambda, EC2, S3, IAM), Docker, Kubernetes, Jenkins, GitHub Actions, CI/CD, Linux, Vercel, Render</p>
+					</article>
+					<article class="card card--span-2">
+						<h3>Security &amp; systems</h3>
+						<p>Kafka, OAuth 2.0, OIDC, JWT, microservices, caching, concurrency, rate limiting</p>
+					</article>
+					<article class="card card--span-4">
+						<h3>Tools &amp; engineering</h3>
+						<p>Git, GitHub, Bitbucket, Jira, ClickUp, VS Code, Cursor, Maven, Gradle, Swagger UI, JUnit, Pytest, k6, Agile, SDLC, TDD, OOP, data structures and algorithms</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="section section--tint" id="education" aria-labelledby="education-heading">
+			<div class="wrap">
+				<div class="section__header">
+					<h2 id="education-heading">Education</h2>
+				</div>
+				<div class="pair">
+					<article class="card">
+						<h3>Master of Science in Computer Science</h3>
+						<p>California State University, Long Beach | 2026–2028 (expected)</p>
+					</article>
+					<article class="card">
+						<h3>Bachelor of Technology in Information Technology</h3>
+						<p>Dharamsinh Desai University, Gujarat, India | 2021–2025</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="certifications" aria-labelledby="certifications-heading">
+			<div class="wrap">
+				<div class="section__header">
+					<h2 id="certifications-heading">Certifications &amp; achievements</h2>
+				</div>
+				<div class="card">
+					<ul class="cert-list">
+						<li>AWS Certified Solutions Architect</li>
+						<li>HackerRank SQL Certification</li>
+						<li>All India Rank 06, NCAT 2024.</li>
+						<li>Flipkart GRID 5.0 Round 2 qualifier, Software Development Track.</li>
+						<li>400+ coding challenges across HackerRank, LeetCode and GeeksforGeeks.</li>
+						<li>MarinaHacks 2026 — EcoWatt AI, Social Good category.</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="section section--tint" id="beyond" aria-labelledby="beyond-heading">
+			<div class="wrap">
+				<div class="section__header">
+					<h2 id="beyond-heading">Beyond coding</h2>
+				</div>
+				<div class="card">
+					<ul class="cert-list">
+						<li>State Champion, U-19 Girls Boxing, State School Games, 2019.</li>
+						<li>State-level silver medalist, Khel Mahakumbh Under-17, 2018.</li>
+						<li>State-level silver medalist, Khel Mahakumbh Open Age Group, 2021–22.</li>
+						<li>Participant, 65th National School Games Boxing Championship, 2019–20.</li>
+						<li>Completed Basic and Advanced Rock Climbing courses with A grades in practical and theoretical examinations.</li>
+						<li>Interests: hiking, traveling and outdoor adventures.</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="contact" aria-labelledby="contact-heading">
+			<div class="wrap">
+				<div class="section__header">
+					<h2 id="contact-heading">Contact</h2>
+				</div>
+				<div class="card">
+					<p>Long Beach, California, USA</p>
+					<div class="hero__actions">
+						<a class="button" href="{{theme_uri}}/assets/hanshvee-patil-resume.pdf">Download resume (PDF)</a>
+						<a class="button button--ghost" href="mailto:hanshveecloud@gmail.com">Email hanshveecloud@gmail.com</a>
+					</div>
+					<ul class="link-row">
+						<li><a href="https://www.linkedin.com/in/hanshvee-patil-b5765a28a" target="_blank" rel="noopener noreferrer">LinkedIn<span class="screen-reader-text"> (opens in a new tab)</span></a></li>
+						<li><a href="https://github.com/Hanshvee" target="_blank" rel="noopener noreferrer">GitHub<span class="screen-reader-text"> (opens in a new tab)</span></a></li>
+						<li><a href="https://leetcode.com/u/hanshvee0606/" target="_blank" rel="noopener noreferrer">LeetCode<span class="screen-reader-text"> (opens in a new tab)</span></a></li>
+						<li><a href="https://vee-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Existing portfolio<span class="screen-reader-text"> (opens in a new tab)</span></a></li>
+					</ul>
+				</div>
+			</div>
+		</section>
+	</div>
+	<!-- /wp:html -->
 </main>
 <!-- /wp:group -->
 
