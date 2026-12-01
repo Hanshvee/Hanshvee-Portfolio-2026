@@ -61,7 +61,7 @@ The seed runs once. It will not overwrite a project whose slug already exists, a
 
 - No phone number.
 - No student ID.
-- The Dining Associate role is not published.
+- A non-technical campus job from the private content reference is not published.
 - WordPress, PHP, and Joomla are not listed as skills.
 - Certification names are listed without verification links. The content reference did not include the AWS certification level, the HackerRank SQL level, or credential URLs.
 - HackerRank and GeeksforGeeks profile URLs are not linked, because they were not in the content reference. LeetCode is linked.
