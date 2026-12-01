@@ -215,6 +215,52 @@ function hanshvee_project_exists( $slug ) {
 }
 
 /**
+ * Slugs that must not be seeded again.
+ *
+ * @return string[]
+ */
+function hanshvee_retired_project_slugs() {
+	return array(
+		'veeportfolio',
+		'kabaddistrive',
+	);
+}
+
+/**
+ * Move retired project posts to the trash once, for administrators only.
+ */
+function hanshvee_retire_removed_projects() {
+	if ( get_option( 'hanshvee_retired_projects' ) || wp_doing_ajax() || wp_doing_cron() ) {
+		return;
+	}
+
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	foreach ( hanshvee_retired_project_slugs() as $slug ) {
+		$ids = get_posts(
+			array(
+				'name'             => $slug,
+				'post_type'        => 'project',
+				'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+				'posts_per_page'   => -1,
+				'fields'           => 'ids',
+				'suppress_filters' => true,
+			)
+		);
+
+		foreach ( $ids as $post_id ) {
+			wp_trash_post( $post_id );
+		}
+	}
+
+	update_option( 'hanshvee_retired_projects', '1' );
+}
+add_action( 'admin_init', 'hanshvee_retire_removed_projects' );
+add_action( 'init', 'hanshvee_retire_removed_projects', 15 );
+
+/**
  * Insert any missing original projects.
  */
 function hanshvee_seed_projects() {
@@ -222,6 +268,10 @@ function hanshvee_seed_projects() {
 	$failed  = false;
 
 	foreach ( hanshvee_project_definitions() as $project ) {
+		if ( in_array( $project['slug'], hanshvee_retired_project_slugs(), true ) ) {
+			continue;
+		}
+
 		if ( hanshvee_project_exists( $project['slug'] ) ) {
 			continue;
 		}

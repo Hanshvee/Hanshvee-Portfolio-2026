@@ -44,24 +44,8 @@ function hanshvee_project_definitions() {
 
 	return array(
 		array(
-			'slug'       => 'veeportfolio',
-			'menu_order' => 1,
-			'title'      => 'VeePortfolio — Personal Portfolio Website',
-			'excerpt'    => 'Frontend development',
-			'summary'    => 'Interactive personal portfolio showcasing professional achievements, skills, interests and contact information. Features customized CSS, JavaScript interactivity, intuitive navigation and modular frontend assets.',
-			'tech_stack' => 'HTML, CSS, JavaScript, Git, Vercel',
-			'github_url' => 'https://github.com/Hanshvee/VeePortfolio',
-			'demo_url'   => 'https://vee-portfolio.vercel.app/',
-			'metrics'    => '',
-			'paragraphs' => array(
-				array(
-					'text' => 'Interactive personal portfolio showcasing professional achievements, skills, interests and contact information. Features customized CSS, JavaScript interactivity, intuitive navigation and modular frontend assets.',
-				),
-			),
-		),
-		array(
 			'slug'       => 'ecowatt-ai',
-			'menu_order' => 2,
+			'menu_order' => 1,
 			'title'      => 'EcoWatt AI — AI-Powered Energy Scheduling Platform',
 			'excerpt'    => 'MarinaHacks 2026 • Social Good • Solo project',
 			'summary'    => 'Full-stack application helping households identify cleaner periods for flexible appliance use. React frontend with reusable components, interactive visualizations and simplified navigation; FastAPI backend integrates GB Carbon Intensity API data, XGBoost forecasting and optimization. Data provider: https://carbonintensity.org.uk/',
@@ -80,7 +64,7 @@ function hanshvee_project_definitions() {
 		),
 		array(
 			'slug'       => 'llm-semantic-cache-engine',
-			'menu_order' => 3,
+			'menu_order' => 2,
 			'title'      => 'LLM Semantic Cache Engine',
 			'excerpt'    => '',
 			'summary'    => 'Asynchronous LLM inference backend with a two-level Redis–Qdrant cache to reduce redundant requests. Uses exact matching and vector similarity search with 384-dimensional Sentence Transformer embeddings and configurable similarity threshold.',
@@ -96,7 +80,7 @@ function hanshvee_project_definitions() {
 		),
 		array(
 			'slug'       => 'api-rate-limiter',
-			'menu_order' => 4,
+			'menu_order' => 3,
 			'title'      => 'Distributed API Rate Limiter',
 			'excerpt'    => '',
 			'summary'    => 'Distributed backend managing request quotas and traffic bursts using Token Bucket and atomic Redis/Lua operations. Three asynchronous microservices, circuit breaker and retry mechanisms, performance tests and automated CI/CD.',
@@ -107,22 +91,6 @@ function hanshvee_project_definitions() {
 			'paragraphs' => array(
 				array(
 					'text' => 'Distributed backend managing request quotas and traffic bursts using Token Bucket and atomic Redis/Lua operations. Three asynchronous microservices, circuit breaker and retry mechanisms, performance tests and automated CI/CD.',
-				),
-			),
-		),
-		array(
-			'slug'       => 'kabaddistrive',
-			'menu_order' => 5,
-			'title'      => 'KabaddiStrive — Kabaddi League Database',
-			'excerpt'    => '',
-			'summary'    => 'Relational database system managing teams, players, matches, courts, roles and performance statistics using SQL joins, aggregate queries, functions, cursors and triggers.',
-			'tech_stack' => 'PostgreSQL, SQL, PL/pgSQL',
-			'github_url' => 'https://github.com/Hanshvee/KabaddiStrive',
-			'demo_url'   => '',
-			'metrics'    => '',
-			'paragraphs' => array(
-				array(
-					'text' => 'Relational database system managing teams, players, matches, courts, roles and performance statistics using SQL joins, aggregate queries, functions, cursors and triggers.',
 				),
 			),
 		),

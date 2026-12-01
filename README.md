@@ -49,13 +49,13 @@ If `assets/og-image.png` is missing, the preview still has a title and descripti
 
 Open **Projects** in wp-admin.
 
-- The excerpt line is the short label under the title, such as “Frontend development” or the MarinaHacks line.
+- The excerpt line is the short label under the title, such as the MarinaHacks line on EcoWatt AI.
 - The main editor holds the longer description shown on the project’s own page.
 - Project details (summary, tech stack, GitHub URL, live demo URL, metrics) are the box under the editor. The same values also appear in the Custom Fields panel.
 - Leave Live demo URL and Metrics empty when there is nothing to report.
-- Menu order controls the home-page order. The seeded order is VeePortfolio, EcoWatt AI, LLM Semantic Cache Engine, Distributed API Rate Limiter, then KabaddiStrive.
+- Menu order controls the home-page order. The seeded order is EcoWatt AI, LLM Semantic Cache Engine, then Distributed API Rate Limiter.
 
-The seed runs once. It will not overwrite a project whose slug already exists, and it will not recreate a project you delete. KabaddiStrive is included because it is a real project in the content reference. Move it to Trash if you want the home page to show only the four featured projects.
+The seed runs once and only creates those three projects. It will not recreate VeePortfolio or KabaddiStrive. On the first visit by an administrator, any existing posts with those slugs are moved to the trash.
 
 ## What is intentionally omitted
 
