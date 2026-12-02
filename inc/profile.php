@@ -43,14 +43,12 @@ function hanshvee_find_asset( $filenames ) {
 }
 
 /**
- * Public URL for the resume PDF.
- *
- * The file is not shipped with the theme. Drop it in /assets using the filename above.
+ * Public resume link. Opens the Google Drive file instead of a local download.
  *
  * @return string
  */
 function hanshvee_resume_url() {
-	return get_template_directory_uri() . '/assets/' . hanshvee_resume_filename();
+	return 'https://drive.google.com/file/d/1qWVlvcrtG0zF0jFyWP86Y1NB-7Vv7vT_/view?usp=sharing';
 }
 
 /**
